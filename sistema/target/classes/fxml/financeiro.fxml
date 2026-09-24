@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.br.controller.FinanceiroController">
+
+    <!-- CABEÇALHO DA TELA & CARDS DE RESUMO DO FLUXO DE CAIXA -->
+    <top>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            <children>
+                <Label text="Módulo Financeiro - Fluxo de Caixa">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+
+                <!-- Cards com Indicadores Financeiros -->
+                <HBox spacing="15.0">
+                    <children>
+                        <!-- Card Entradas -->
+                        <VBox prefWidth="220.0" spacing="5.0" style="-fx-border-color: #27ae60; -fx-border-width: 2; -fx-border-radius: 5; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Total Receitas / Entradas" textFill="#27ae60">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="lblTotalEntradas" text="R$ 0,00" textFill="#27ae60">
+                                    <font>
+                                        <Font name="System Bold" size="20.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Card Saídas -->
+                        <VBox prefWidth="220.0" spacing="5.0" style="-fx-border-color: #c0392b; -fx-border-width: 2; -fx-border-radius: 5; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Total Despesas / Saídas" textFill="#c0392b">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="lblTotalSaidas" text="R$ 0,00" textFill="#c0392b">
+                                    <font>
+                                        <Font name="System Bold" size="20.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+
+                        <!-- Card Saldo Final -->
+                        <VBox prefWidth="220.0" spacing="5.0" style="-fx-border-color: #2980b9; -fx-border-width: 2; -fx-border-radius: 5; -fx-padding: 10;" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label text="Saldo Líquido em Caixa" textFill="#2980b9">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="lblSaldoCaixa" text="R$ 0,00" textFill="#2980b9">
+                                    <font>
+                                        <Font name="System Bold" size="20.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+
+    <!-- ESQUERDA: Formulário para Novo Lançamento Financeiro -->
+    <left>
+        <VBox prefWidth="380.0" spacing="15.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="10.0" top="5.0" />
+            </padding>
+            <children>
+                <VBox spacing="10.0" style="-fx-border-color: #ccc; -fx-border-radius: 5; -fx-padding: 12;">
+                    <children>
+                        <Label text="Novo Lançamento Financeiro" underline="true">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Label>
+
+                        <GridPane hgap="8.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="90.0" />
+                                <ColumnConstraints hgrow="ALWAYS" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <ComboBox fx:id="cbTipoLancamento" maxWidth="1.7976931348623157E308" promptText="Selecione Receita ou Despesa" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Descrição:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtDescricao" promptText="Ex: Pagamento Fornecedor / Venda" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Valor (R$):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtValor" promptText="0,00" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                <Label text="Forma Pagto:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                <ComboBox fx:id="cbFormaPagamento" maxWidth="1.7976931348623157E308" promptText="Selecione a forma" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                                <Label text="Data:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                <DatePicker fx:id="dpDataLancamento" maxWidth="1.7976931348623157E308" promptText="Data do lançamento" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                                <Label text="Observações:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                <TextArea fx:id="txtObservacao" prefHeight="60.0" promptText="Observações adicionais..." wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                            </children>
+                        </GridPane>
+
+                        <Button fx:id="btnSalvarLancamento" maxWidth="1.7976931348623157E308" mnemonicParsing="false" 
+                                onAction="#onSalvarLancamento" prefHeight="35.0" text="SALVAR LANÇAMENTO">
+                            <font>
+                                <Font name="System Bold" size="12.0" />
+                            </font>
+                            <VBox.margin>
+                                <Insets top="5.0" />
+                            </VBox.margin>
+                        </Button>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
+    <!-- DIREITA: Extrato / Tabela de Lançamentos Financeiros -->
+    <center>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="15.0" left="5.0" right="15.0" top="5.0" />
+            </padding>
+            <children>
+                <!-- Barra de Filtros do Extrato -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="De:">
+                            <font>
+                                <Font name="System Bold" size="12.0" />
+                            </font>
+                        </Label>
+                        <DatePicker fx:id="dpFiltroInicio" prefWidth="130.0" />
+
+                        <Label text="Até:">
+                            <font>
+                                <Font name="System Bold" size="12.0" />
+                            </font>
+                        </Label>
+                        <DatePicker fx:id="dpFiltroFim" prefWidth="130.0" />
+
+                        <Label text="Tipo:">
+                            <font>
+                                <Font name="System Bold" size="12.0" />
+                            </font>
+                        </Label>
+                        <ComboBox fx:id="cbFiltroTipoExtrato" prefWidth="120.0" promptText="Todos" />
+
+                        <Button fx:id="btnFiltrar" mnemonicParsing="false" onAction="#onFiltrar" text="Filtrar" />
+                    </children>
+                </HBox>
+
+                <!-- Tabela de Lançamentos -->
+                <TableView fx:id="tblLancamentos" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colData" prefWidth="90.0" text="Data" />
+                        <TableColumn fx:id="colDescricao" prefWidth="220.0" text="Descrição" />
+                        <TableColumn fx:id="colTipo" prefWidth="80.0" text="Tipo" />
+                        <TableColumn fx:id="colFormaPagto" prefWidth="110.0" text="Forma Pagto" />
+                        <TableColumn fx:id="colValor" prefWidth="100.0" text="Valor" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </center>
+
+</BorderPane>

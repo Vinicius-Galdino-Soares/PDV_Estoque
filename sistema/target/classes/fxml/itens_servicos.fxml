@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.br.controller.ItemServicoController">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Cadastro de Itens e Serviços" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Tipo:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="cbTipoItem" prefWidth="180.0" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Descrição:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtDescricao" prefWidth="300.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label fx:id="lblCodigoBarras" text="Código de Barras:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtCodigoBarras" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Preço de Custo (R$):"/>
+        <TextField fx:id="txtPrecoCusto" promptText="0,00"/>
+
+        <Label text="Preço de Venda (R$):" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextField fx:id="txtPrecoVenda" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label fx:id="lblEstoqueAtual" text="Estoque Inicial:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextField fx:id="txtEstoqueAtual" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Salvar" onAction="#onSalvar" style="-fx-background-color: #2e7d32; -fx-text-fill: white;"/>
+        <Button text="Limpar" onAction="#onLimpar"/>
+        <Button text="Inativar/Ativar" onAction="#onAlternarStatus"/>
+    </HBox>
+
+    <TableView fx:id="tblProdutos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="90"/>
+            <TableColumn fx:id="colCodigoBarras" text="Cód. Barras" prefWidth="120"/>
+            <TableColumn fx:id="colDescricao" text="Descrição" prefWidth="220"/>
+            <TableColumn fx:id="colPrecoVenda" text="Preço Venda" prefWidth="110"/>
+            <TableColumn fx:id="colEstoque" text="Estoque" prefWidth="90"/>
+            <TableColumn fx:id="colAtivo" text="Ativo" prefWidth="70"/>
+        </columns>
+    </TableView>
+</VBox>

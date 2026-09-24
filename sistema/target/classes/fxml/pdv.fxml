@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.br.controller.PdvController">
+    
+    <!-- BARRA SUPERIOR: Busca / Escaneamento de Produtos -->
+    <top>
+        <HBox spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+            <children>
+                <Label text="Buscar / Escanear Produto:">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="txtBuscaProduto" promptText="Digite o código de barras ou nome do produto..." HBox.hgrow="ALWAYS" />
+                <Label text="Qtd:">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="txtQuantidadeInput" prefWidth="60.0" text="1" />
+                <Button fx:id="btnAdicionar" mnemonicParsing="false" onAction="#onAdicionarProduto" text="Adicionar (Enter)" />
+            </children>
+        </HBox>
+    </top>
+
+    <!-- ÁREA CENTRAL: Tabela de Itens Adicionados à Venda -->
+    <center>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="5.0" top="5.0" />
+            </padding>
+            <children>
+                <TableView fx:id="tblItensVenda" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colItem" prefWidth="50.0" text="#" />
+                        <TableColumn fx:id="colCodigo" prefWidth="120.0" text="Código" />
+                        <TableColumn fx:id="colDescricao" prefWidth="250.0" text="Descrição" />
+                        <TableColumn fx:id="colQtd" prefWidth="75.0" text="Qtd" />
+                        <TableColumn fx:id="colPrecoUnit" prefWidth="100.0" text="Vlr. Unit." />
+                        <TableColumn fx:id="colDesconto" prefWidth="90.0" text="Desc." />
+                        <TableColumn fx:id="colTotalItem" prefWidth="110.0" text="Vlr. Total" />
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+    </center>
+
+    <!-- MENU LATERAL DIREITO: Detalhes do Produto & Totais da Compra -->
+    <right>
+        <VBox prefWidth="350.0" spacing="15.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="5.0" />
+            </padding>
+            <children>
+                <!-- Painel Informativo do Produto Atual / Selecionado -->
+                <VBox spacing="8.0" style="-fx: border-color: #ccc; -fx-border-radius: 5; -fx-padding: 10;">
+                    <children>
+                        <Label text="Detalhes do Produto Selecionado" underline="true">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Label>
+                        <GridPane hgap="10.0" vgap="5.0">
+                            <children>
+                                <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                <Label fx:id="lblDetalheCodigo" text="-" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                                <Label text="Produto:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                <Label fx:id="lblDetalheNome" text="-" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                                <Label text="Preço Unit.:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                <Label fx:id="lblDetalhePrecoUnit" text="R$ 0,00" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                                <Label text="Quantidade:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                                <Label fx:id="lblDetalheQtd" text="0" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                                <Label text="Desconto:" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                                <Label fx:id="lblDetalheDesconto" text="R$ 0,00" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+
+                                <Label text="Total Item:" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+                                <Label fx:id="lblDetalheTotalItem" text="R$ 0,00" GridPane.rowIndex="5" GridPane.columnIndex="1">
+                                    <font>
+                                        <Font name="System Bold" size="12.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </GridPane>
+                    </children>
+                </VBox>
+
+                <!-- Resumo Geral da Compra -->
+                <VBox spacing="10.0" VBox.vgrow="ALWAYS" style="-fx-border-color: #ccc; -fx-border-radius: 5; -fx-padding: 10;">
+                    <children>
+                        <Label text="Resumo da Compra">
+                            <font>
+                                <Font name="System Bold" size="14.0" />
+                            </font>
+                        </Label>
+
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <Label text="Subtotal:" HBox.hgrow="ALWAYS" />
+                                <Label fx:id="lblSubtotalCompra" text="R$ 0,00">
+                                    <font>
+                                        <Font size="16.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <Label text="Total Descontos:" HBox.hgrow="ALWAYS" />
+                                <Label fx:id="lblTotalDescontoCompra" text="R$ 0,00">
+                                    <font>
+                                        <Font size="16.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <Label text="TOTAL A PAGAR:" HBox.hgrow="ALWAYS">
+                                    <font>
+                                        <Font name="System Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="lblTotalPagar" text="R$ 0,00">
+                                    <font>
+                                        <Font name="System Bold" size="20.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Botão de Finalizar Venda -->
+                <Button fx:id="btnFinalizarVenda" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="50.0" onAction="#onFinalizarVenda" text="FINALIZAR COMPRA (F10)">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Button>
+            </children>
+        </VBox>
+    </right>
+</BorderPane>

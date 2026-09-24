@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.br.controller.EstoqueController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Gerenciamento de Estoque" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Buscar Produto:"/>
+        <TextField fx:id="txtBusca" promptText="Digite a descrição ou código de barras" prefWidth="300"/>
+        <Button text="Buscar" onAction="#onBuscar"/>
+    </HBox>
+
+    <TableView fx:id="tblEstoque" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="colCodigoBarras" text="Cód. Barras" prefWidth="130"/>
+            <TableColumn fx:id="colDescricao" text="Descrição" prefWidth="250"/>
+            <TableColumn fx:id="colEstoqueAtual" text="Estoque Atual" prefWidth="110"/>
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <TitledPane text="Movimentação / Ajuste Rápido de Estoque" expanded="true" collapsible="false">
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Produto Selecionado:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <Label fx:id="lblProdutoSelecionado" text="Nenhum" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Quantidade para Lançar:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtQuantidadeMovimentacao" promptText="Ex: 10.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                <Button text="＋ Repor (Entrada)" onAction="#onReporEstoque" style="-fx-background-color: #2e7d32; -fx-text-fill: white;"/>
+                <Button text="－ Baixa (Saída/Ajuste)" onAction="#onDarBaixaEstoque" style="-fx-background-color: #c62828; -fx-text-fill: white;"/>
+            </HBox>
+        </GridPane>
+    </TitledPane>
+</VBox>

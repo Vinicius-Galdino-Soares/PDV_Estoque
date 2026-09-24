@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.br.controller.PromocaoController">
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Gestão de Kits e Promoções" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <!-- Form do Kit -->
+    <GridPane hgap="10" vgap="10">
+        <Label text="Nome do Kit / Promoção:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtNome" prefWidth="300" promptText="Ex: Combo Limpeza / Kit Instalação" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Código EAN (Opcional):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtCodigoEan" prefWidth="200" promptText="Deixe em branco se não houver" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Preço Promocional do Kit (R$):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="txtPrecoPromocional" prefWidth="150" promptText="0,00" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <!-- Adição de Itens ao Kit -->
+    <TitledPane text="Composição do Kit (Produtos e Serviços)" animated="false">
+        <VBox spacing="10">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Produto/Serviço:"/>
+                <ComboBox fx:id="cbProduto" prefWidth="250" promptText="Selecione"/>
+                <Label text="Qtd:"/>
+                <TextField fx:id="txtQtdItem" prefWidth="70" text="1"/>
+                <Button text="Adicionar ao Kit" onAction="#onAdicionarItemKit" style="-fx-background-color: #1976d2; -fx-text-fill: white;"/>
+                <Button text="Remover Item" onAction="#onRemoverItemKit" style="-fx-background-color: #d32f2f; -fx-text-fill: white;"/>
+            </HBox>
+
+            <TableView fx:id="tblItensKit" prefHeight="130">
+                <columns>
+                    <TableColumn fx:id="colKitTipo" text="Tipo" prefWidth="80"/>
+                    <TableColumn fx:id="colKitCodigo" text="Código" prefWidth="120"/>
+                    <TableColumn fx:id="colKitDescrição" text="Descrição do Item" prefWidth="250"/>
+                    <TableColumn fx:id="colKitQtd" text="Quantidade" prefWidth="90"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </TitledPane>
+
+    <HBox spacing="10">
+        <Button text="Salvar Kit / Promoção" onAction="#onSalvar" style="-fx-background-color: #2e7d32; -fx-text-fill: white;"/>
+        <Button text="Limpar" onAction="#onLimpar"/>
+        <Button text="Inativar/Ativar" onAction="#onAlternarStatus"/>
+    </HBox>
+
+    <Label text="Kits Cadastrados" style="-fx-font-weight: bold;"/>
+
+    <TableView fx:id="tblPromocoes" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colNome" text="Nome do Kit" prefWidth="220"/>
+            <TableColumn fx:id="colCodigoEan" text="Código EAN" prefWidth="130"/>
+            <TableColumn fx:id="colItensResumo" text="Itens do Combo" prefWidth="250"/>
+            <TableColumn fx:id="colPrecoPromocional" text="Preço Promocional" prefWidth="130"/>
+            <TableColumn fx:id="colAtivo" text="Ativo" prefWidth="70"/>
+        </columns>
+    </TableView>
+</VBox>

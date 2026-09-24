@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="15.0" prefWidth="1000.0" prefHeight="650.0" 
+      xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.br.controller.RelatorioVendasController">
+
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0" />
+    </padding>
+
+    <!-- Cabeçalho -->
+    <Label text="Relatório Financeiro de Vendas">
+        <font>
+            <Font name="System Bold" size="22.0" />
+        </font>
+    </Label>
+
+    <!-- Barra de Filtros -->
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <children>
+            <Label text="Data Inicial:" />
+            <DatePicker fx:id="dpDataInicio" prefWidth="130.0" />
+
+            <Label text="Data Final:">
+                <HBox.margin>
+                    <Insets left="5.0" />
+                </HBox.margin>
+            </Label>
+            <DatePicker fx:id="dpDataFim" prefWidth="130.0" />
+
+            <Label text="Tipo:">
+                <HBox.margin>
+                    <Insets left="5.0" />
+                </HBox.margin>
+            </Label>
+            <!-- Injetado para evitar NullPointerException -->
+            <ComboBox fx:id="cbTipoItem" prefWidth="110.0" />
+
+            <Label text="Item:">
+                <HBox.margin>
+                    <Insets left="5.0" />
+                </HBox.margin>
+            </Label>
+            <!-- Injetado para evitar NullPointerException -->
+            <ComboBox fx:id="cbItemEspecifico" prefWidth="180.0" />
+
+            <Button text="Filtrar" onAction="#onAtualizarRelatorio">
+                <HBox.margin>
+                    <Insets left="10.0" />
+                </HBox.margin>
+            </Button>
+            
+            <Button text="Limpar" onAction="#onLimparFiltros" />
+        </children>
+    </HBox>
+
+    <!-- Área dos Gráficos Dividindo a Tela em 50% / 50% -->
+    <GridPane hgap="15.0" vgap="15.0" VBox.vgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS" />
+            <ColumnConstraints percentWidth="50.0" hgrow="ALWAYS" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints percentHeight="100.0" vgrow="ALWAYS" />
+        </rowConstraints>
+        <children>
+            <!-- Gráfico de Pizza -->
+            <PieChart fx:id="pieChartMaisVendidos" 
+                      title="Produtos / Serviços Mais Vendidos" 
+                      GridPane.columnIndex="0" 
+                      GridPane.rowIndex="0" 
+                      maxWidth="Infinity" 
+                      maxHeight="Infinity" />
+
+            <!-- Gráfico de Barras -->
+            <BarChart fx:id="barChartVendas" 
+                      title="Vendas por Período" 
+                      GridPane.columnIndex="1" 
+                      GridPane.rowIndex="0" 
+                      maxWidth="Infinity" 
+                      maxHeight="Infinity">
+                <xAxis>
+                    <CategoryAxis label="Data / Período" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Valor (R$)" />
+                </yAxis>
+            </BarChart>
+        </children>
+    </GridPane>
+
+</VBox>
